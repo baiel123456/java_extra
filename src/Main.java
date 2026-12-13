@@ -127,11 +127,11 @@ public static void main(String[] args) {
             break;
         }
 
-    }
+
     //comp
     int r2, c2;
     r2=rnd.nextInt(10);
-    c2=sc.nextInt(10);
+    c2=rnd.nextInt(10);
     while(alreadyShot(playerboard, r2, c2)){
         System.out.println("Computer shot : row"+r2+ " column "+c2 );
         if(shoot(playerboard, r2, c2)){
@@ -156,4 +156,4 @@ public static void main(String[] args) {
     System.out.println("Your valid shots: " +validShots);
 
     }
-    }
+    }}

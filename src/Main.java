@@ -44,11 +44,11 @@ class Battleship {
                 System.out.println("Invalid Input");
                 continue;
             }
-            else if(board[col][row]=='S'){
+            else if(board[row][col]=='S'){
                 System.out.println("You already took this cell");
             }
             else{
-                board[col][row] = 'S';
+                board[row][col] = 'S';
                 place++;
             }
         }}
@@ -116,8 +116,10 @@ public static void main(String[] args) {
         }
         validShots++;
 
-        if (shoot(playerboard, r, c)) {
+        if (shoot(computerboard, r, c)) {
             System.out.println("Hit!");
+
+            computerShips--;
         } else {
             System.out.println("Miss");
         }
@@ -131,7 +133,7 @@ public static void main(String[] args) {
     r2=rnd.nextInt(10);
     c2=sc.nextInt(10);
     while(alreadyShot(playerboard, r2, c2)){
-        System.out.println("Computer shot : "+r2+ " column "+c2 );
+        System.out.println("Computer shot : row"+r2+ " column "+c2 );
         if(shoot(playerboard, r2, c2)){
             System.out.println("Hit");
             playerShips--;

@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.Random;
 class Battleship {
 
-    // One Scanner for the whole program (two Scanners on System.in can lose input)
+
     static Scanner sc = new Scanner(System.in);
 
     static void fillWater(char[][] board) {
@@ -34,8 +34,7 @@ class Battleship {
         System.out.println();
     }
 
-    // Reads one whole number. Returns -1 for anything that is not a number,
-    // so bad input is rejected instead of crashing the program.
+
     static int readInt() {
         while (!sc.hasNextInt()) {
             if (!sc.hasNext()) {
@@ -114,7 +113,7 @@ class Battleship {
             System.out.println("Computer board:");
             printBoard(computerboard, true);
 
-            // player turn: invalid or repeated shots do not lose the turn
+            // player turn
             int r, c;
             while (true) {
                 System.out.println("Enter Row and Column:");
@@ -141,7 +140,7 @@ class Battleship {
                 break;
             }
 
-            // computer turn: keep picking until it finds a cell it has not shot yet
+            // computer turn
             int r2, c2;
             do {
                 r2 = rnd.nextInt(10);
@@ -159,7 +158,7 @@ class Battleship {
             System.out.println();
         }
 
-        // game over (after the loop, not inside it)
+        // game over
         System.out.println();
         System.out.println("Game over");
         System.out.println("Your Board:");
